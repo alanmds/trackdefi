@@ -62,7 +62,13 @@ export default function PositionCard({ p, pricesFailed = false }: { p: PositionD
 
   let earningSub = "";
   let earningTip = "";
-  if (e && e.nowPct === 0 && janelas.length === 0) {
+  /* "Fora do range" vem do range da posição, NUNCA de nowPct === 0: em range com a taxa
+     sem medição e emissão zerada também dá 0%, e a tela dizia "out of range" ao lado do
+     selo "In range" (18/11/2026) */
+  const foraDoRange = p.range?.inRange === false;
+  /* em range, 0% sem taxa medida é "não sei", não zero: mostra "—" */
+  const semMedida = !foraDoRange && e !== null && e !== undefined && e.nowPct === 0 && e.feePct === null;
+  if (e && foraDoRange && janelas.length === 0) {
     earningSub = `${t.outOfRangeSub}${poolRef}`;
     earningTip = sentences(
       p.staked ? t.tipOutOfRangeStaked : t.tipOutOfRange,
@@ -179,8 +185,8 @@ export default function PositionCard({ p, pricesFailed = false }: { p: PositionD
         </div>
       ) : e ? (
         // fora do range, ou estimativa sem medição no contrato
-        <div className={`apr-line${e.nowPct === 0 ? " apr-zero" : ""}`} title={earningTip}>
-          <span className="apr-main">{rich(t.earningLine, basicTags, { pct: pct(e.nowPct) })}</span>
+        <div className={`apr-line${e.nowPct === 0 && !semMedida ? " apr-zero" : ""}`} title={earningTip}>
+          <span className="apr-main">{rich(t.earningLine, basicTags, { pct: semMedida ? "—" : pct(e.nowPct) })}</span>
           <span className="apr-sub">{earningSub}</span>
         </div>
       ) : (
