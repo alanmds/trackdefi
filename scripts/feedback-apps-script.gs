@@ -27,6 +27,10 @@
  *     FEEDBACK_WEBHOOK_URL, marcada como Sensitive
  */
 
+// Caixa pública do site (mesma de CONTACT_EMAIL em app/site.ts). Recebe uma
+// cópia de cada feedback, além do Gmail do dono.
+var CONTACT_MAILBOX = "contact@trackdefi.app";
+
 function doPost(e) {
   var d;
   try {
@@ -40,8 +44,9 @@ function doPost(e) {
   var replyTo = String(d.replyTo || "");
 
   var msg = {
-    // o próprio dono do script: o endereço nunca sai da conta Google
-    to: Session.getEffectiveUser().getEmail(),
+    // o próprio dono do script + a caixa pública do site. Os destinos são
+    // fixos aqui: nada que venha da requisição escolhe para quem o e-mail vai.
+    to: Session.getEffectiveUser().getEmail() + "," + CONTACT_MAILBOX,
     subject: subject,
     body: body,
     name: "trackdefi feedback",
