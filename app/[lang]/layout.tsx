@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Fraunces, Inter } from "next/font/google";
+import { ADSENSE_CLIENT } from "../adsense";
 import { COVERAGE, humanList, SITE_NAME, SITE_URL, TOOLS_INDEXED } from "../site";
 import { siteJsonLd } from "../structured-data";
 import { isLocale, localeInfo, LOCALE_CODES, localePath } from "../i18n/config";
@@ -13,6 +14,7 @@ import { siteDescription, siteKeywords, siteTitle } from "../i18n/seo";
 import CostBar from "../ui/CostBar";
 import DonateLine from "../ui/DonateLine";
 import LanguageSwitcher from "../ui/LanguageSwitcher";
+import AdSenseLoader from "../ui/AdSenseLoader";
 import PageAd from "../ui/PageAd";
 import SiteAnalytics from "../ui/SiteAnalytics";
 import TapTips from "../ui/TapTips";
@@ -92,6 +94,9 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
          Base: público por natureza, não é segredo. Só verifica — não carrega
          script nenhum. */
       coinzilla: "440a5794048ccdc090e18b5934d08c6f",
+      /* Google AdSense: prova de que o site é da conta (app/adsense.ts). Só
+         verifica; o script entra pelo AdSenseLoader, fora da carteira. */
+      "google-adsense-account": ADSENSE_CLIENT,
     },
   };
 }
@@ -198,6 +203,7 @@ export default async function RootLayout({
           <TapTips />
           {/* Cloudflare Web Analytics + saída do dono via ?notrack=1 (app/analytics-optout.ts) */}
           <SiteAnalytics />
+          <AdSenseLoader />
           {/* ferramentas para agentes de IA no navegador (WebMCP — app/agents.ts) */}
           <WebMcpTools />
         </I18nProvider>

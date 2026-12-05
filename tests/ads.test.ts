@@ -105,3 +105,31 @@ describe("onde o anúncio NÃO entra", () => {
     expect(pageAd).toMatch(/return null/);
   });
 });
+
+describe("Google AdSense", () => {
+  it("o public/ads.txt declara a mesma conta do script do <head>", async () => {
+    const { readFileSync } = await import("node:fs");
+    const { ADSENSE_ADS_TXT, ADSENSE_CLIENT, ADSENSE_SRC } = await import("../app/adsense");
+    const adsTxt = readFileSync(new URL("../public/ads.txt", import.meta.url), "utf8");
+    expect(adsTxt.split(/\r?\n/)).toContain(ADSENSE_ADS_TXT);
+    expect(ADSENSE_CLIENT).toMatch(/^ca-pub-\d{16}$/);
+    expect(ADSENSE_SRC).toBe(`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADSENSE_CLIENT}`);
+  });
+
+  it("o script não carrega na página de carteira, em nenhum idioma", async () => {
+    const { adsenseAllowedOn } = await import("../app/adsense");
+    expect(adsenseAllowedOn("/w/0xad93e07a25e815ebb69bc3272b36ff563197d33b")).toBe(false);
+    expect(adsenseAllowedOn("/pt-br/w/0xad93e07a25e815ebb69bc3272b36ff563197d33b")).toBe(false);
+    expect(adsenseAllowedOn("/en/w/abc")).toBe(false);
+    expect(adsenseAllowedOn("/")).toBe(true);
+    expect(adsenseAllowedOn("/pt-br")).toBe(true);
+    expect(adsenseAllowedOn("/tools")).toBe(true);
+    expect(adsenseAllowedOn("/roadmap")).toBe(true);
+  });
+
+  it("a carteira continua sem AdSense: o loader consulta a regra antes de inserir", () => {
+    const loader = read("app/ui/AdSenseLoader.tsx");
+    expect(loader).toMatch(/if \(!adsenseAllowedOn\(pathname\)\) return;/);
+    expect(read("app/[lang]/layout.tsx")).toMatch(/<AdSenseLoader \/>/);
+  });
+});
