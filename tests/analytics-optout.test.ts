@@ -62,3 +62,20 @@ describe("Cloudflare Web Analytics", () => {
     expect(cfBeaconConfig(" abc123 ")).toBe('{"token":"abc123"}');
   });
 });
+
+describe("Google Analytics 4", () => {
+  it("só carrega no domínio de produção — dev, teste e redirecionamentos não contam", async () => {
+    const { gaEnabledOn } = await import("../app/ga-analytics");
+    expect(gaEnabledOn("trackdefi.app")).toBe(true);
+    expect(gaEnabledOn("TrackDefi.app")).toBe(true);
+    expect(gaEnabledOn("localhost")).toBe(false);
+    expect(gaEnabledOn("www.trackdefi.app")).toBe(false);
+    expect(gaEnabledOn("trackdefi.vercel.app")).toBe(false);
+  });
+
+  it("o script aponta para o ID da propriedade trackdefi.app", async () => {
+    const { GA_MEASUREMENT_ID, GA_SCRIPT_SRC } = await import("../app/ga-analytics");
+    expect(GA_MEASUREMENT_ID).toMatch(/^G-[A-Z0-9]+$/);
+    expect(GA_SCRIPT_SRC).toBe(`https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`);
+  });
+});

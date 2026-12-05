@@ -93,7 +93,7 @@ comes from.
   (`/pt-br`); adding one is a dictionary folder plus a line in
   `app/i18n/config.ts`
 - **Hostinger** (Node.js, Netherlands) — hosting; **Cloudflare Web Analytics**
-  — cookieless usage stats
+  and **Google Analytics 4** — usage stats
 
 ## Architecture
 
@@ -169,7 +169,9 @@ Copy `.env.example`. All variables are optional:
 - `TRACKDEFI_PRODUCTION=1` — set on hosts other than Vercel to turn on the
   production guards (fixture ignored, no internal error details).
 - `NEXT_PUBLIC_CF_ANALYTICS_TOKEN`, `FEEDBACK_WEBHOOK_URL` — optional: cookieless
-  visit counting and the `/feedback` form delivery.
+  visit counting (Cloudflare) and the `/feedback` form delivery. Google
+  Analytics needs no variable: its ID is in `app/ga-analytics.ts` and it only
+  loads on `trackdefi.app`.
 - `TRACKDEFI_FIXTURE` — **dev only**; serve a frozen DTO instead of reading the
   chain. Ignored in production.
 
