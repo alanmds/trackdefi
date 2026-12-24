@@ -35,10 +35,11 @@ export function costLine(
 
 
 /**
- * Quanto já entrou de gorjeta, em dólares — mantido À MÃO em
- * `app/doacoes.json` (o endereço é público; conferir no explorador e somar).
- * Doação de teste do próprio Alan NÃO conta: a barra diz quanto os usuários
- * cobriram, e um número inflado seria mentir para eles.
+ * Quanto já entrou de gorjeta, em dólares — RESERVA. Desde 24/12/2026 o número
+ * da tela vem de `/api/donations`, que lê a blockchain sozinho
+ * (core/donations.ts). Este, de `app/doacoes.json`, é o valor de partida antes
+ * da resposta chegar e o que vale se a leitura falhar; não precisa mais ser
+ * atualizado a cada gorjeta.
  */
 export const RAISED: { arrecadadoUsd: number; atualizadoEm: string } = raised;
 
@@ -49,6 +50,12 @@ export const RAISED: { arrecadadoUsd: number; atualizadoEm: string } = raised;
 export function fundedShare(raisedUsd: number = RAISED.arrecadadoUsd, goalUsd: number = COST_TOTALS.totalUsd): number {
   if (!(goalUsd > 0) || !(raisedUsd > 0)) return 0;
   return Math.min(1, raisedUsd / goalUsd);
+}
+
+/** valor arrecadado: com centavos abaixo de US$ 100 (gorjeta pequena não vira "0") */
+export function usdRaised(locale: Locale, usd: number): string {
+  if (usd >= 100) return usdWhole(locale, usd);
+  return usd.toLocaleString(localeInfo(locale).intl, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 }
 
 /** "US$ 1,234" com o separador de milhar do idioma */

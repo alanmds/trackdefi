@@ -35,19 +35,24 @@ export const PAIRS_LISTED = true;
  * as janelas de 24 h / 15 min. É de terceiro, nunca de alguém daqui.
  *
  * Trocada de novo em 24/12/2026: a de 26/09 tinha faixas MANUAIS e envelheceu
- * (2 de 7 concentradas dentro da faixa). A atual foi garimpada entre quem mais
- * criou posições no NFPM da Aero na Base (dado público, RPC publicnode) e
- * testada na API de produção: 6 posições na Aero, todas dentro da faixa e
- * todas em stake no gauge, ~US$ 175 mil. Reposiciona com frequência
- * (gerenciador automático), então tende a ficar dentro da faixa — mas a
- * quantidade de posições varia de um dia para o outro.
- * Reservas testadas no mesmo dia (todas dentro da faixa, nenhuma sem preço):
- *   0xacf387a3e0a19d6ed3d02cbd76a97b1a339766db — Aero em stake, ~US$ 330 mil
- *   0x0e4272b1d36eb432abd6a7b4fe0a04a5300c9e91 — Uniswap v3 em Base e Unichain, ~30 posições
+ * (3 de 7 concentradas dentro da faixa). Candidatas garimpadas entre quem
+ * criou posições na Aero e na Uniswap v3 da Base (dado público, RPC
+ * publicnode) e testadas na API de produção duas vezes, com ~1 h de intervalo.
+ *
+ * ⚠️ LIÇÃO: carteira de ROBÔ (gerenciador que reposiciona o tempo todo) NÃO
+ * serve de vitrine. A primeira escolha (0x4b7abb…, 6 posições Aero em stake)
+ * estava com 0 posições uma hora depois — o robô tinha retirado tudo. Vitrine
+ * boa é a que fica IGUAL entre duas leituras.
+ *
+ * A atual: 30 posições Uniswap v3 em Base e Unichain, todas dentro da faixa,
+ * ~US$ 58 mil, taxas acumulando — idêntica nas duas leituras.
+ * Reservas (também estáveis nas duas leituras, todas dentro da faixa):
  *   0x79a3d44fac2fb34298c9937c46396ccf33e9559f — Uniswap v3 na Base, 12 posições
+ *   0xc89b0ab824db57132005fdb476c6019ff370b523 — Uniswap v3 na Base, 12 posições
+ *   0xf0e3434f93c5855ca3c3aa88e72ca688bab4a1dd — Uniswap v3 na Base, 44 posições
  * O `poc/validate-live.ts` mostra a saúde dela depois de cada deploy.
  */
-export const DEMO_WALLET = "0x4b7abb14511e07a78cae913f050cbe39808afdba";
+export const DEMO_WALLET = "0x0e4272b1d36eb432abd6a7b4fe0a04a5300c9e91";
 
 /**
  * Redes suportadas, na ordem em que aparecem nos textos.

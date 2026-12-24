@@ -58,8 +58,8 @@ export const CHANGELOG: ChangeEntry[] = [
     id: "demo-wallet-aero",
     date: "2026-12-24",
     kind: "improvement",
-    title: "A fresh demo wallet, with Aero positions",
-    body: "The \"Try a demo wallet\" link now opens a wallet with liquidity positions on Aero, all in range and all staked in their gauges. The previous one had drifted out of range and no longer showed what trackdefi reads.",
+    title: "A fresh demo wallet, with every position in range",
+    body: "The \"Try a demo wallet\" link now opens a wallet with Uniswap v3 positions on Base and Unichain, all in range and earning fees. The previous one had drifted out of range and no longer showed what trackdefi reads.",
   },
   {
     id: "cost-and-tips-meter",

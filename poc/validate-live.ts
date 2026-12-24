@@ -152,6 +152,21 @@ async function main() {
       console.log("   ⚠ a vitrine piorou — considerar trocar a DEMO_WALLET");
   }
 
+  /* Gorjetas lidas da blockchain (core/donations.ts). Informativo: "manual"
+     quer dizer que a leitura pela Alchemy falhou e a barra mostra o número de
+     app/doacoes.json — ver o log do servidor ("[api/donations]"). */
+  console.log("━━ gorjetas (informativo)");
+  const don = await hit("/api/donations");
+  const db = don.body as { raisedUsd?: number; source?: string; chains?: number; updatedAt?: string } | null;
+  if (don.status !== 200 || typeof db?.raisedUsd !== "number") {
+    console.log(`   ⚠ /api/donations não respondeu (HTTP ${don.status})`);
+  } else {
+    const ok = db.source === "onchain";
+    console.log(
+      `   ${ok ? "✅" : "⚠"} US$ ${db.raisedUsd.toFixed(2)} · fonte ${db.source}${db.chains ? ` · ${db.chains} redes` : ""} · ${db.updatedAt}`,
+    );
+  }
+
   console.log(`\n${allOk ? "✅ PRODUÇÃO VALIDADA" : "❌ DIVERGÊNCIAS ENCONTRADAS"}`);
   if (!allOk) process.exit(1);
 }
