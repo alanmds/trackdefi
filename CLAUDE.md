@@ -16,6 +16,9 @@ git nem pelo Drive. Na dúvida sobre o que está
 valendo, ler o site (`/robots.txt`, `/sitemap.xml`) ou rodar
 `npx tsx poc/validate-live.ts <URL>`. Pendências em `privado/PENDENCIAS.md` (a §0 é a revisão mais recente e o que é urgente: **cota da Alchemy**, 17/11/2026).
 
+**Respostas ao Alan: objetivas.** Responder só o que foi perguntado, na primeira
+linha, em poucas frases. Sem contexto, alternativas ou explicação que ele não pediu.
+
 Idioma de trabalho: **português**. Site: **inglês** (padrão, sem prefixo na URL)
 e **português do Brasil** (`/pt-br`) — ver "Idiomas" abaixo. Windows.
 
