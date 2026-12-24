@@ -11,6 +11,14 @@
 // então o histórico sobrevive mesmo que o Claude Code apague transcritos velhos.
 // O total junta todos os arquivos da pasta (união dos eventos: se dois
 // computadores estiveram ativos ao mesmo tempo, o período conta uma vez só).
+//
+// SESSÕES NA NUVEM (24/12/2026): o histórico delas fica no servidor da sessão, não
+// nos computadores. Rodado lá (CLAUDE_CODE_REMOTE=true), o script só EXPORTA: grava
+// privado/horas/nuvem-<sessão>-<data>.json, só com horários, sem texto de conversa,
+// e não mexe no custo do site (lá faltam os computadores). O Claude envia o arquivo
+// para a pasta trackdefi/privado/horas do Drive; `npm run retomar` traz e o próximo
+// `npm run horas` no computador soma. NÃO commitar: o repositório é público. Várias
+// exportações da mesma sessão podem conviver: a união não conta nada em dobro.
 import fs from 'node:fs'
 import os from 'node:os'
 import path from 'node:path'
@@ -23,13 +31,17 @@ const pastaDados = path.join(raiz, 'privado', 'horas')
 const args = process.argv.slice(2)
 const soLer = args.includes('--so-ler')
 const iNome = args.indexOf('--nome')
-const nome =
-  iNome >= 0
+const nuvem = process.env.CLAUDE_CODE_REMOTE === 'true'
+const sessao = (process.env.CLAUDE_CODE_SESSION_ID ?? '').slice(0, 8) || 'sem-id'
+const carimbo = new Date().toISOString().slice(0, 16).replace(/[-:]/g, '')
+const nome = nuvem
+  ? `Nuvem ${sessao}`
+  : iNome >= 0
     ? args[iNome + 1]
     : raiz.toUpperCase().startsWith('D:')
       ? 'Computador 2'
       : 'Computador 1'
-const arquivo = path.join(pastaDados, `${nome.toLowerCase().replace(/\s+/g, '-')}.json`)
+const arquivo = path.join(pastaDados, `${nome.toLowerCase().replace(/\s+/g, '-')}${nuvem ? `-${carimbo}` : ''}.json`)
 
 fs.mkdirSync(pastaDados, { recursive: true })
 const ler = (f) => (fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, 'utf8')) : null)
@@ -59,7 +71,9 @@ if (!soLer) {
         if (!j.timestamp) continue
         const t = Math.floor(Date.parse(j.timestamp) / 1000)
         eventos.add(t)
-        if (j.type === 'user' && !j.isMeta && !j.isSidechain) {
+        // `origin` (versões novas) diz quem escreveu: aviso automático não é interação
+        const humano = !j.origin?.kind || j.origin.kind === 'human'
+        if (j.type === 'user' && humano && !j.isMeta && !j.isSidechain) {
           const c = j.message?.content
           const txt =
             typeof c === 'string'
@@ -88,7 +102,18 @@ if (!soLer) {
 
 // ---- 2. relatório juntando todos os computadores ----
 const arquivos = fs.readdirSync(pastaDados).filter((f) => f.endsWith('.json'))
-const dados = arquivos.map((f) => ler(path.join(pastaDados, f)))
+// um registro por computador/sessão: exportações repetidas da mesma sessão se juntam
+const porNome = new Map()
+for (const f of arquivos) {
+  const d = ler(path.join(pastaDados, f))
+  const r = porNome.get(d.computador) ?? { computador: d.computador, eventos: new Set(), interacoes: new Set() }
+  d.eventos.forEach((t) => r.eventos.add(t))
+  d.interacoes.forEach((t) => r.interacoes.add(t))
+  porNome.set(d.computador, r)
+}
+const dados = [...porNome.values()]
+  .filter((r) => r.eventos.size > 0)
+  .map((r) => ({ ...r, eventos: [...r.eventos].sort((a, b) => a - b), interacoes: [...r.interacoes] }))
 const dia = (t) => new Date((t + FUSO_H * 3600) * 1000).toISOString().slice(0, 10)
 
 function horasAtivas(ts, porDia) {
@@ -123,14 +148,17 @@ console.log('\nDia         Horas  Interações')
 for (const d of Object.keys({ ...porDia, ...interDia }).sort()) {
   console.log(`${d}  ${((porDia[d] || 0) / 3600).toFixed(1).padStart(5)}  ${String(interDia[d] || 0).padStart(5)}`)
 }
-console.log(`\nTOTAL (união de ${dados.length} computador${dados.length > 1 ? 'es' : ''}): ${total.toFixed(1)} h · ${todasInter.size} interações · ${Object.keys(porDia).length} dias com atividade`)
+console.log(`\nTOTAL (união de ${dados.length} fonte${dados.length === 1 ? '' : 's'}: computadores e sessões na nuvem): ${total.toFixed(1)} h · ${todasInter.size} interações · ${Object.keys(porDia).length} dias com atividade`)
 
 // ---- 3. custos: tabela-base (privado/custos.json) → totais públicos ----
 // A tabela tem valor da hora e detalhe por item, então fica em privado/ (o repo
 // é público). O site só recebe os totais, em app/custos-total.json, que vai
 // para o git: rode `npm run horas` e commite esse arquivo para atualizá-lo.
 const arqCustos = path.join(raiz, 'privado', 'custos.json')
-if (fs.existsSync(arqCustos)) {
+if (nuvem) {
+  console.log('\nSessão na nuvem: total PARCIAL (só esta sessão). O custo do site não foi alterado.')
+  if (!soLer) console.log(`→ enviar para o Drive, pasta trackdefi/privado/horas: ${arquivo}`)
+} else if (fs.existsSync(arqCustos)) {
   const custos = ler(arqCustos)
   if (args.includes('--cotacao')) {
     const r = await fetch('https://api.frankfurter.dev/v1/latest?base=USD&symbols=BRL')

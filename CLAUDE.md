@@ -138,6 +138,11 @@ O site fala **inglês** (padrão, URL sem prefixo: `/roadmap`) e **pt-BR**
 - `npm run dev` (lento p/ varredura) · `npm run build && npm run start` (mede
   velocidade real) · `npm test` · `npm run typecheck`
 - `npm run horas` — soma as horas de trabalho e atualiza `app/custos-total.json` (a faixa de custo do site)
+  - **Em sessão na nuvem**: rodar no fim da sessão. Lá ele só exporta os horários para
+    `privado/horas/nuvem-*.json`; enviar esse arquivo pelo conector do Google Drive para
+    `Meu Drive/Claude aplicacoes/trackdefi/privado/horas` (seguir o caminho desde a raiz:
+    o Drive tem cópias antigas da pasta). Nunca commitar. O `npm run retomar` traz para o
+    computador e o `npm run horas` de lá soma.
 - `npm run salvar` / `npm run retomar` — backup no Drive / ao trocar de computador
 - `npm run poc -- 0xENDERECO` — imprime posições (todas as redes)
 - `npx tsx poc/validate-batch.ts` — bateria de validação (rodar antes de release)
