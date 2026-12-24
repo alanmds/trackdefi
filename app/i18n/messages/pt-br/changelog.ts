@@ -7,6 +7,10 @@
 import type { ChangelogTranslations } from "../../get";
 
 const changelog: ChangelogTranslations = {
+  "cost-and-tips-meter": {
+    title: "Quanto o trackdefi custa e quanto as gorjetas já cobriram",
+    body: "A faixa no topo da página de carteira agora mostra quanto custou construir e manter o site até aqui, e quanto disso as gorjetas já cobriram. Quem volta com frequência também pode ver um recado curto pedindo uma gorjeta, no máximo uma vez por mês. Ele fica num canto, nunca cobre as suas posições e fecha com um clique.",
+  },
   "superseed-retired": {
     title: "Superseed removida: a rede parou de responder",
     body: "A rede da Superseed parou de responder, então nenhuma carteira pode mais ser lida lá e toda busca mostrava um aviso sobre isso. Ela saiu da lista de redes aceitas e pode voltar se a rede voltar. As posições nas outras redes da Velodrome não mudam.",

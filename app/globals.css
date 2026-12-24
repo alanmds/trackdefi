@@ -1587,6 +1587,110 @@ a.chip:hover {
   display: none;
 }
 
+/* custo × gorjetas (24/12/2026): frase com o custo, barra e o endereço */
+.costbar-row {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+}
+
+.costbar-meter {
+  display: inline-block;
+  width: 120px;
+  height: 8px;
+  border-radius: 999px;
+  background: rgba(255, 243, 224, 0.18);
+  overflow: hidden;
+}
+
+.costbar-fill {
+  display: block;
+  height: 100%;
+  background: #f28c28;
+  border-radius: 999px;
+}
+
+/* convite de apoio (app/ui/DonatePopup.tsx): cartão no canto, sem fundo
+   escurecido — não cobre as posições nem trava a página */
+.donate-pop {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 50;
+  width: min(380px, calc(100vw - 32px));
+  display: grid;
+  gap: 8px;
+  padding: 16px 18px 14px;
+  background: var(--card);
+  color: var(--ink);
+  border: 1px solid var(--border-strong);
+  border-top: 3px solid #f28c28;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-pop);
+  animation: donate-in 0.45s ease both;
+}
+
+.donate-pop p {
+  margin: 0;
+}
+
+.donate-pop-title {
+  font-family: var(--font-display);
+  font-size: 17px;
+  font-weight: 600;
+  padding-right: 22px;
+}
+
+.donate-pop-body {
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--ink-2);
+}
+
+.donate-pop-note {
+  font-size: 12.5px;
+  color: var(--ink-3);
+}
+
+.donate-pop-x,
+.donate-pop-later {
+  background: none;
+  border: 0;
+  cursor: pointer;
+  color: var(--ink-2);
+}
+
+.donate-pop-x {
+  position: absolute;
+  top: 6px;
+  right: 8px;
+  font-size: 22px;
+  line-height: 1;
+  padding: 4px 6px;
+}
+
+.donate-pop-later {
+  padding: 0;
+  font-size: 12.5px;
+  font-weight: 600;
+  text-decoration: underline;
+}
+
+@media (max-width: 560px) {
+  .donate-pop {
+    right: 16px;
+    left: 16px;
+    width: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .donate-pop {
+    animation: none;
+  }
+}
+
 @media (max-width: 640px) {
   .costbar-full {
     display: none;

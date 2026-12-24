@@ -1,4 +1,5 @@
 import total from "./custos-total.json";
+import raised from "./doacoes.json";
 import type { Locale } from "./i18n/config";
 import { localeInfo } from "./i18n/config";
 import { pl, type Plural } from "./i18n/rich";
@@ -30,4 +31,27 @@ export function costLine(
 ): string {
   const hours = Math.round(t.horas);
   return pl(locale, line, hours, { usd: t.totalUsd.toLocaleString(localeInfo(locale).intl) });
+}
+
+
+/**
+ * Quanto já entrou de gorjeta, em dólares — mantido À MÃO em
+ * `app/doacoes.json` (o endereço é público; conferir no explorador e somar).
+ * Doação de teste do próprio Alan NÃO conta: a barra diz quanto os usuários
+ * cobriram, e um número inflado seria mentir para eles.
+ */
+export const RAISED: { arrecadadoUsd: number; atualizadoEm: string } = raised;
+
+/**
+ * Fração do custo já coberta, de 0 a 1. A meta é o total do modelo de custos
+ * (`npm run horas`): trabalho + assinaturas desde o começo.
+ */
+export function fundedShare(raisedUsd: number = RAISED.arrecadadoUsd, goalUsd: number = COST_TOTALS.totalUsd): number {
+  if (!(goalUsd > 0) || !(raisedUsd > 0)) return 0;
+  return Math.min(1, raisedUsd / goalUsd);
+}
+
+/** "US$ 1,234" com o separador de milhar do idioma */
+export function usdWhole(locale: Locale, usd: number): string {
+  return Math.round(usd).toLocaleString(localeInfo(locale).intl);
 }

@@ -10,6 +10,7 @@ import { fill, pl } from "../i18n/rich";
 import { useI18n } from "../i18n/provider";
 import { networksDotted, networksSentence, SITE_NAME } from "../site";
 import AdSlot from "./AdSlot";
+import DonatePopup from "./DonatePopup";
 import { fmtDecimal, fmtInt, fmtUsd, shortAddress } from "./format";
 import LockCard from "./LockCard";
 import PositionCard from "./PositionCard";
@@ -318,6 +319,8 @@ export default function PositionsView({ address }: { address: string }) {
           <AdSlot placement="wallet-end" label={ui.ads.label} />
         </>
       )}
+      {/* convite de apoio: só conta (e só pode aparecer) com posições na tela */}
+      <DonatePopup ready={state.phase === "done" && state.data.positions.length > 0} />
     </main>
   );
 }

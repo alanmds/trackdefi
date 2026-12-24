@@ -55,6 +55,13 @@ export const KIND_LABEL: Record<ChangeKind, string> = {
 /** mais recente primeiro */
 export const CHANGELOG: ChangeEntry[] = [
   {
+    id: "cost-and-tips-meter",
+    date: "2026-12-24",
+    kind: "project",
+    title: "What trackdefi costs, and how much tips have covered",
+    body: "The bar at the top of the wallet page now shows what it has taken to build and run the site so far, and how much of that tips have covered. Regular visitors may also see a short note asking for a tip, at most once a month. It sits in a corner, never covers your positions and closes with one click.",
+  },
+  {
     id: "superseed-retired",
     date: "2026-11-17",
     kind: "network",

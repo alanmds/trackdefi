@@ -34,9 +34,21 @@ const ui = {
       other: "So far this site has taken about {n} hours of work and US$ {usd} to build and run.",
     } as Plural,
     tips: "Tips are optional:",
+    raised: "Covered by tips so far: US$ {raised} of US$ {goal}.",
+    none: "No tips yet: be the first to chip in.",
+    meterAria: "{pct}% of the cost covered by tips",
     copyAria: "Copy tip address",
     copy: "Copy",
     copied: "Copied ✓",
+  },
+
+  donatePopup: {
+    aria: "A note from the developer",
+    title: "Back again? Thanks for using trackdefi.",
+    body: "It's free, read-only and built by one person. {cost} If it's part of your routine, a tip of any size helps keep it online.",
+    note: "Tips are optional. This note shows at most once a month.",
+    later: "Not now",
+    closeAria: "Close",
   },
 
   donate: {

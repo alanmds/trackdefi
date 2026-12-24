@@ -33,9 +33,21 @@ const ui: UiMessages = {
       other: "Até agora, este site consumiu cerca de {n} horas de trabalho e US$ {usd} para ser construído e mantido.",
     } as Plural,
     tips: "Gorjetas são opcionais:",
+    raised: "Coberto por gorjetas até agora: US$ {raised} de US$ {goal}.",
+    none: "Nenhuma gorjeta ainda: seja a primeira pessoa a contribuir.",
+    meterAria: "{pct}% do custo coberto por gorjetas",
     copyAria: "Copiar endereço para gorjetas",
     copy: "Copiar",
     copied: "Copiado ✓",
+  },
+
+  donatePopup: {
+    aria: "Um recado de quem faz o site",
+    title: "De volta? Obrigado por usar o trackdefi.",
+    body: "Ele é gratuito, somente leitura e feito por uma pessoa só. {cost} Se o site faz parte da sua rotina, uma gorjeta de qualquer valor ajuda a mantê-lo no ar.",
+    note: "Gorjetas são opcionais. Este aviso aparece no máximo uma vez por mês.",
+    later: "Agora não",
+    closeAria: "Fechar",
   },
 
   donate: {

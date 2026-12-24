@@ -2,9 +2,10 @@
 
 import { useState } from "react";
 import { usePathname } from "next/navigation";
+import { COST_TOTALS, costLine, fundedShare, RAISED, usdWhole } from "../custos";
 import { DONATION_ADDRESS } from "../donate";
+import { fill } from "../i18n/rich";
 import { useI18n } from "../i18n/provider";
-import { usePhraseIndex } from "./donatePhrase";
 
 /** /w/<endereço>, com ou sem prefixo de idioma (/pt-br/w/<endereço>) */
 const WALLET_PAGE = /^(\/[a-z]{2}(-[a-z]{2})?)?\/w\//i;
@@ -12,16 +13,28 @@ const WALLET_PAGE = /^(\/[a-z]{2}(-[a-z]{2})?)?\/w\//i;
 /**
  * Faixa de apoio no topo da página de carteira — e só nela: é ali que o
  * visitante acabou de ver as próprias posições, o momento de maior gratidão.
- * Repete a frase sorteada pelo rodapé (app/ui/DonateLine.tsx), com o endereço.
+ *
+ * Desde 24/12/2026 mostra NÚMEROS em vez de uma frase genérica: o custo real
+ * do projeto (modelo de `npm run horas`, em `app/custos-total.json`) e quanto
+ * dele as gorjetas já cobriram (`app/doacoes.json`, atualizado à mão), com uma
+ * barra de progresso. Pedido concreto converte mais que "tips welcome".
  */
 export default function CostBar() {
-  const { ui } = useI18n();
+  const { locale, ui } = useI18n();
   const pathname = usePathname();
-  const index = usePhraseIndex();
   const [copied, setCopied] = useState(false);
 
   if (!WALLET_PAGE.test(pathname ?? "")) return null;
-  const phrase = index === null ? null : ui.donate.phrases[index];
+  const c = ui.costbar;
+  const share = fundedShare();
+  const pct = Math.round(share * 100);
+  const raisedText =
+    RAISED.arrecadadoUsd > 0
+      ? fill(c.raised, {
+          raised: usdWhole(locale, RAISED.arrecadadoUsd),
+          goal: usdWhole(locale, COST_TOTALS.totalUsd),
+        })
+      : c.none;
 
   async function copy() {
     try {
@@ -34,19 +47,35 @@ export default function CostBar() {
   }
 
   return (
-    <aside className="costbar" aria-label={ui.donate.aria}>
+    <aside className="costbar" aria-label={c.aria}>
       <div className="container">
-        {/* antes do sorteio o espaço fica reservado, para a faixa não pular */}
-        <span className="costbar-phrase">{phrase ?? " "}</span>
-        <code className="donate-addr" translate="no">
-          <span className="costbar-full">{DONATION_ADDRESS}</span>
-          <span className="costbar-short">
-            {DONATION_ADDRESS.slice(0, 8)}…{DONATION_ADDRESS.slice(-6)}
+        <span className="costbar-phrase">{costLine(locale, c.line)}</span>
+        <span className="costbar-row">
+          <span
+            className="costbar-meter"
+            role="progressbar"
+            aria-valuemin={0}
+            aria-valuemax={100}
+            aria-valuenow={pct}
+            aria-label={fill(c.meterAria, { pct })}
+          >
+            {/* um fio mínimo mesmo em 0%, para a barra se ler como barra */}
+            <span className="costbar-fill" style={{ width: `${Math.max(pct, 1)}%` }} />
           </span>
-        </code>
-        <button type="button" className="donate-copy" onClick={copy} aria-label={ui.donate.copyAria}>
-          {copied ? ui.donate.copied : ui.donate.copy}
-        </button>
+          <span className="costbar-raised">{raisedText}</span>
+        </span>
+        <span className="costbar-row">
+          <span>{c.tips}</span>
+          <code className="donate-addr" translate="no">
+            <span className="costbar-full">{DONATION_ADDRESS}</span>
+            <span className="costbar-short">
+              {DONATION_ADDRESS.slice(0, 8)}…{DONATION_ADDRESS.slice(-6)}
+            </span>
+          </code>
+          <button type="button" className="donate-copy" onClick={copy} aria-label={c.copyAria}>
+            {copied ? c.copied : c.copy}
+          </button>
+        </span>
       </div>
     </aside>
   );
