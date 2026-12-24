@@ -7,6 +7,10 @@
 import type { ChangelogTranslations } from "../../get";
 
 const changelog: ChangelogTranslations = {
+  "demo-wallet-aero": {
+    title: "Nova carteira de demonstração, com posições na Aero",
+    body: "O link \"Experimente uma carteira de demonstração\" agora abre uma carteira com posições de liquidez na Aero, todas dentro da faixa e todas em stake nos gauges. A anterior tinha saído da faixa e já não mostrava bem o que o trackdefi lê.",
+  },
   "cost-and-tips-meter": {
     title: "Quanto o trackdefi custa e quanto as gorjetas já cobriram",
     body: "A faixa no topo da página de carteira agora mostra quanto custou construir e manter o site até aqui, e quanto disso as gorjetas já cobriram. Quem volta com frequência também pode ver um recado curto pedindo uma gorjeta, no máximo uma vez por mês. Ele fica num canto, nunca cobre as suas posições e fecha com um clique.",

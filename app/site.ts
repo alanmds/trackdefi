@@ -34,12 +34,20 @@ export const PAIRS_LISTED = true;
  * da Aerodrome): posições em 4 redes, Uniswap v3 e Aerodrome, em stake e com
  * as janelas de 24 h / 15 min. É de terceiro, nunca de alguém daqui.
  *
- * ⚠️ As faixas dela são MANUAIS — posições podem sair da faixa se o preço
- * andar muito. O `poc/validate-live.ts` mostra a saúde dela depois de cada
- * deploy, para saber quando trocar. Candidatas reservas em
- * `privado/DEMO_CANDIDATAS.md`.
+ * Trocada de novo em 24/12/2026: a de 26/09 tinha faixas MANUAIS e envelheceu
+ * (2 de 7 concentradas dentro da faixa). A atual foi garimpada entre quem mais
+ * criou posições no NFPM da Aero na Base (dado público, RPC publicnode) e
+ * testada na API de produção: 6 posições na Aero, todas dentro da faixa e
+ * todas em stake no gauge, ~US$ 175 mil. Reposiciona com frequência
+ * (gerenciador automático), então tende a ficar dentro da faixa — mas a
+ * quantidade de posições varia de um dia para o outro.
+ * Reservas testadas no mesmo dia (todas dentro da faixa, nenhuma sem preço):
+ *   0xacf387a3e0a19d6ed3d02cbd76a97b1a339766db — Aero em stake, ~US$ 330 mil
+ *   0x0e4272b1d36eb432abd6a7b4fe0a04a5300c9e91 — Uniswap v3 em Base e Unichain, ~30 posições
+ *   0x79a3d44fac2fb34298c9937c46396ccf33e9559f — Uniswap v3 na Base, 12 posições
+ * O `poc/validate-live.ts` mostra a saúde dela depois de cada deploy.
  */
-export const DEMO_WALLET = "0xad93e07a25e815ebb69bc3272b36ff563197d33b";
+export const DEMO_WALLET = "0x4b7abb14511e07a78cae913f050cbe39808afdba";
 
 /**
  * Redes suportadas, na ordem em que aparecem nos textos.
